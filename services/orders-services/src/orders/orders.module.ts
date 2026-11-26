@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { OrdersController } from './orders.controller';
 import { OrdersService } from './orders.service';
 import { InMemoryCatalogAdapter } from './adapters/in-memory-catalog.adapter';
 import { CATALOG_PRICING } from './ports/catalog-pricing.token';
 import { ORDER_REPOSITORY } from './ports/order-repository.token';
-import { InMemoryOrderRepository } from './adapters/in-memory-order.repository';
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { OrderEntity } from './infrastructure/persistence/typeorm/order.entity';
 import { OrderItemEntity } from './infrastructure/persistence/typeorm/order-item.entity';
+import { PostgresOrderRepository } from './infrastructure/persistence/typeorm/postgres-order.repository';
 
 @Module({
   controllers: [OrdersController],
@@ -19,7 +19,7 @@ import { OrderItemEntity } from './infrastructure/persistence/typeorm/order-item
     },
     {
       provide: ORDER_REPOSITORY,
-      useClass: InMemoryOrderRepository,
+      useClass: PostgresOrderRepository,
     },
   ],
   imports:[TypeOrmModule.forFeature([OrderEntity, OrderItemEntity])]
